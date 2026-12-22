@@ -4,6 +4,7 @@
   asc.py check                     read-only: test key, show app, version, builds, localizations
   asc.py metadata    [--apply]     name, subtitle, description, keywords, URLs (no + en-GB)
   asc.py screenshots [--apply] [--replace]
+  asc.py creative    [--apply] [--replace]   product page header + search results image
 
 Without --apply nothing is changed. Never submits for review.
 Config (keep OUTSIDE the repo): ~/.appstoreconnect/astro-dodger.json
@@ -175,10 +176,10 @@ def find_group(cat, dev, size):
     return hits.pop()
 
 
-def upload(lib, p, loc):
+def upload(lib, p, loc, category="APP_SCREENSHOTS_AND_PREVIEWS"):
     blob = p.read_bytes()
     r = api("POST", "/v1/appAssetLibraryImages", res("appAssetLibraryImages", None, {
-        "fileName": f"{loc}-{p.parent.name}-{p.name}", "fileSize": len(blob), "category": "APP_SCREENSHOTS_AND_PREVIEWS"},
+        "fileName": f"{loc}-{p.parent.name}-{p.name}", "fileSize": len(blob), "category": category},
         assetLibrary=ref("appAssetLibraries", lib)))["data"]
     for op in r["attributes"]["uploadOperations"]: put_chunk(op, blob)
     api("PATCH", f"/v1/appAssetLibraryImages/{r['id']}", res("appAssetLibraryImages", r["id"], {"uploaded": True}))
@@ -227,9 +228,31 @@ def cmd_screenshots(a):
             print("    uploaded and ordered")
 
 
+def cmd_creative(a):
+    locs = by_locale(f"/v1/appStoreVersions/{version()['id']}/appStoreVersionLocalizations")
+    lib = api("GET", f"/v1/apps/{APP_ID}/assetLibrary")["data"]["id"]
+    d, group = HERE / "creative", "DEFAULT_PROFILE"
+    for loc in LOCALES:
+        for kind, f, size in (("PRODUCT_PAGE_HEADER_ASSET", d / "header.png", (3840, 1646)),
+                              ("APP_STORE_SEARCH_RESULTS_ASSET", d / loc / "search.png", (3840, 2560))):
+            if png_size(f) != size: sys.exit(f"{f}: {png_size(f)}, expected {size}")
+            lid = locs[loc]["id"]
+            old = get_all(f"/v1/appStoreVersionLocalizations/{lid}/placements?filter[placementType]={kind}&filter[placementGroup]={group}")
+            print(f"  {loc} {kind}: {f.relative_to(HERE)} ({len(old)} there now)")
+            if old and not a.replace:
+                print("    skipped, already has one (use --replace)"); continue
+            if not a.apply: continue
+            img = upload(lib, f, loc, "CREATIVE_ASSETS"); wait_ready(img)
+            for o in old: api("DELETE", f"/v1/appAssetLibraryPlacements/{o['id']}")
+            api("POST", "/v1/appAssetLibraryPlacements", res("appAssetLibraryPlacements", None,
+                {"placementType": kind, "placementGroup": group}, image=ref("appAssetLibraryImages", img),
+                appStoreVersionLocalization=ref("appStoreVersionLocalizations", lid)))
+            print("    uploaded and placed")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=("check", "metadata", "screenshots"))
+    p.add_argument("command", choices=("check", "metadata", "screenshots", "creative"))
     p.add_argument("--apply", action="store_true"); p.add_argument("--replace", action="store_true")
     p.add_argument("--iphone-group"); p.add_argument("--ipad-group")
     args = p.parse_args()
