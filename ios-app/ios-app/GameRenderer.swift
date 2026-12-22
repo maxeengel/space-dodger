@@ -2,19 +2,17 @@ import SwiftUI
 
 struct GameCanvas: View {
     @Bindable var engine: GameEngine
+    let language: AppLanguage
+    /// Safe area in points. The field fills the screen; the HUD stays inside this.
+    var insets = EdgeInsets()
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: false)) { timeline in
             Canvas { context, size in
-                let sx = size.width / GameConfig.worldWidth
-                let sy = size.height / GameConfig.worldHeight
-                let scale = min(sx, sy)
-                let offsetX = (size.width - GameConfig.worldWidth * scale) / 2
-                let offsetY = (size.height - GameConfig.worldHeight * scale) / 2
+                let scale = size.width / engine.worldWidth
 
                 context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(red: 0.02, green: 0.03, blue: 0.06)))
 
-                context.translateBy(x: offsetX, y: offsetY)
                 context.scaleBy(x: scale, y: scale)
 
                 drawStarfield(&context)
@@ -25,13 +23,15 @@ struct GameCanvas: View {
                 for l in engine.lasers { drawLaser(&context, l) }
                 for b in engine.bullets { drawBullet(&context, b) }
                 drawPlayer(&context)
-                drawLives(&context)
-                drawHUD(&context)
+                let hud = hudFrame(scale: scale)
+                drawLives(&context, hud)
+                drawHUD(&context, hud)
 
                 if engine.state == .paused {
                     drawPause(&context)
                 }
             }
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { engine.fitWorld(to: $0) }
             .onChange(of: timeline.date) { _, date in
                 engine.tick(date: date)
                 if engine.state == .playing {
@@ -279,36 +279,49 @@ struct GameCanvas: View {
         }
     }
 
-    private func drawLives(_ context: inout GraphicsContext) {
+    /// World-space area for the HUD: inside the safe area, below the button row.
+    private func hudFrame(scale: CGFloat) -> CGRect {
+        #if os(tvOS)
+        let buttonRow: CGFloat = 80
+        #else
+        let buttonRow: CGFloat = 54
+        #endif
+        let left = (insets.leading + 16) / scale
+        let right = engine.worldWidth - (insets.trailing + 16) / scale
+        let top = (insets.top + buttonRow) / scale
+        return CGRect(x: left, y: top, width: right - left, height: engine.worldHeight - top)
+    }
+
+    private func drawLives(_ context: inout GraphicsContext, _ hud: CGRect) {
         guard engine.state == .playing || engine.state == .paused else { return }
         let heartSize: CGFloat = 22
         let gap: CGFloat = 8
         for i in 0..<engine.roundMaxLives {
-            let x = 10 + CGFloat(i) * (heartSize + gap)
+            let x = hud.minX + CGFloat(i) * (heartSize + gap)
             let filled = i < engine.lives
             let color = filled ? Color(red: 0.96, green: 0.45, blue: 0.71) : Color(red: 0.39, green: 0.45, blue: 0.55)
             context.draw(
                 Text(filled ? "♥" : "♡")
                     .font(.system(size: heartSize))
                     .foregroundColor(color),
-                at: CGPoint(x: x + heartSize / 2, y: 18),
+                at: CGPoint(x: x + heartSize / 2, y: hud.minY + 12),
                 anchor: .center
             )
         }
     }
 
-    private func drawHUD(_ context: inout GraphicsContext) {
+    private func drawHUD(_ context: inout GraphicsContext, _ hud: CGRect) {
         guard engine.state == .playing || engine.state == .paused else { return }
-        let hudTop: CGFloat = 42
+        let hudTop = hud.minY + 28
         context.fill(
-            Path(roundedRect: CGRect(x: 8, y: hudTop, width: 180, height: 28), cornerRadius: 6),
+            Path(roundedRect: CGRect(x: hud.minX, y: hudTop, width: 130, height: 28), cornerRadius: 6),
             with: .color(Color(red: 0.06, green: 0.09, blue: 0.16).opacity(0.6))
         )
         context.draw(
-            Text("Poeng: \(engine.score)")
+            Text("\(language.t("score")): \(engine.score)")
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(Color(red: 0.89, green: 0.91, blue: 0.94)),
-            at: CGPoint(x: 16, y: hudTop + 14),
+            at: CGPoint(x: hud.minX + 8, y: hudTop + 14),
             anchor: .leading
         )
 
@@ -320,7 +333,7 @@ struct GameCanvas: View {
             context.draw(
                 Text(bits.joined(separator: " "))
                     .font(.system(size: 14)),
-                at: CGPoint(x: 16, y: hudTop + 40),
+                at: CGPoint(x: hud.minX + 8, y: hudTop + 40),
                 anchor: .leading
             )
         }
@@ -330,40 +343,40 @@ struct GameCanvas: View {
                 Text(engine.padDisplayName)
                     .font(.system(size: 12))
                     .foregroundColor(Color(red: 0.29, green: 0.87, blue: 0.50)),
-                at: CGPoint(x: GameConfig.worldWidth - 16, y: 24),
+                at: CGPoint(x: hud.maxX, y: hud.minY + 26),
                 anchor: .trailing
             )
         }
 
-        let phaseY: CGFloat = 58
+        let phaseY = hud.minY + 10
         if engine.isAlienElitePhase {
-            context.draw(Text("5 romvesener").font(.system(size: 11)).foregroundColor(Color(red: 0.58, green: 0.77, blue: 0.99)),
-                         at: CGPoint(x: GameConfig.worldWidth - 16, y: phaseY), anchor: .trailing)
+            context.draw(Text(language.t("phaseElite")).font(.system(size: 11)).foregroundColor(Color(red: 0.58, green: 0.77, blue: 0.99)),
+                         at: CGPoint(x: hud.maxX, y: phaseY), anchor: .trailing)
         } else if engine.isAlienHardPhase {
-            context.draw(Text("Blå UFO").font(.system(size: 11)).foregroundColor(Color(red: 0.38, green: 0.65, blue: 0.98)),
-                         at: CGPoint(x: GameConfig.worldWidth - 16, y: phaseY), anchor: .trailing)
+            context.draw(Text(language.t("phaseHard")).font(.system(size: 11)).foregroundColor(Color(red: 0.38, green: 0.65, blue: 0.98)),
+                         at: CGPoint(x: hud.maxX, y: phaseY), anchor: .trailing)
         } else if engine.isAlienPhase {
-            context.draw(Text("Romvesener!").font(.system(size: 11)).foregroundColor(Color(red: 0.98, green: 0.57, blue: 0.24)),
-                         at: CGPoint(x: GameConfig.worldWidth - 16, y: phaseY), anchor: .trailing)
+            context.draw(Text(language.t("phaseAliens")).font(.system(size: 11)).foregroundColor(Color(red: 0.98, green: 0.57, blue: 0.24)),
+                         at: CGPoint(x: hud.maxX, y: phaseY), anchor: .trailing)
         } else if engine.isAsteroidFastPhase {
-            context.draw(Text("Raskere!").font(.system(size: 11)).foregroundColor(Color(red: 0.98, green: 0.75, blue: 0.14)),
-                         at: CGPoint(x: GameConfig.worldWidth - 16, y: phaseY), anchor: .trailing)
+            context.draw(Text(language.t("phaseFast")).font(.system(size: 11)).foregroundColor(Color(red: 0.98, green: 0.75, blue: 0.14)),
+                         at: CGPoint(x: hud.maxX, y: phaseY), anchor: .trailing)
         } else if engine.isPowerUpPhase {
             context.draw(Text("Power-ups").font(.system(size: 11)).foregroundColor(Color(red: 0.40, green: 0.91, blue: 0.98)),
-                         at: CGPoint(x: GameConfig.worldWidth - 16, y: phaseY), anchor: .trailing)
+                         at: CGPoint(x: hud.maxX, y: phaseY), anchor: .trailing)
         }
     }
 
     private func drawPause(_ context: inout GraphicsContext) {
         context.fill(
-            Path(CGRect(x: 0, y: 0, width: GameConfig.worldWidth, height: GameConfig.worldHeight)),
+            Path(CGRect(x: 0, y: 0, width: engine.worldWidth, height: engine.worldHeight)),
             with: .color(Color(red: 0.02, green: 0.03, blue: 0.06).opacity(0.55))
         )
         context.draw(
             Text("PAUSE")
                 .font(.system(size: 36, weight: .bold))
                 .foregroundColor(Color(red: 0.89, green: 0.91, blue: 0.94)),
-            at: CGPoint(x: GameConfig.worldWidth / 2, y: GameConfig.worldHeight / 2),
+            at: CGPoint(x: engine.worldWidth / 2, y: engine.worldHeight / 2),
             anchor: .center
         )
     }

@@ -105,6 +105,12 @@ struct SettingsMenuView: View {
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(Color(red: 0.29, green: 0.87, blue: 0.50))
                 .padding(.horizontal, 4)
+
+            // Attribution is required by the licence of "The Simplest Synthwave".
+            Text("♪ Space Adventure, Space City – MintoDog (CC0)\nThe Simplest Synthwave – Spring (CC BY 4.0), opengameart.org")
+                .font(.caption2)
+                .foregroundStyle(Color(red: 0.45, green: 0.51, blue: 0.58))
+                .padding(.horizontal, 4)
         }
     }
 

@@ -1,0 +1,28 @@
+Steer your rocket, collect yellow suns and stay clear of the asteroids. Astro Dodger Maxe is a quick, simple arcade game that gets harder the more you score.
+
+HOW TO PLAY
+• Every sun is worth 10 points
+• You have 3 lives – avoid asteroids and laser fire
+• From 300 points everything speeds up
+• From 600 points power-ups appear
+• From 900 points aliens arrive in UFOs
+
+POWER-UPS
+• Shield – protects your rocket
+• Gun – blasts asteroids apart
+• Magnet – pulls suns towards you
+
+A SHOP WITHOUT REAL MONEY
+Your points become in-game money. Spend it on new rocket colours, an extra life, or an astronaut in the cockpit who doubles the points for every sun. Everything is earned by playing.
+
+MADE FOR EVERYONE
+• On-screen arrows, or connect a game controller
+• iPhone and iPad, portrait or landscape
+• English, Norwegian and Greek
+• Synthwave music you can turn off
+• Works offline
+• No ads, no account and no data collection
+
+Can you reach 1800 points, where up to five aliens hunt you at once?
+
+Music: "Space Adventure" and "Space City" by MintoDog (CC0), "The Simplest Synthwave" by Spring (CC BY 4.0), from OpenGameArt.org.

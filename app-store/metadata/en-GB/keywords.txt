@@ -1,0 +1,1 @@
+space,rocket,arcade,ufo,alien,shield,magnet,high score,retro,offline,gamepad,controller,casual

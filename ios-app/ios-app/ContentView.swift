@@ -15,8 +15,10 @@ struct ContentView: View {
             Color(red: 0.02, green: 0.03, blue: 0.06)
                 .ignoresSafeArea()
 
-            GameCanvas(engine: engine)
-                .ignoresSafeArea(edges: .bottom)
+            GeometryReader { geo in
+                GameCanvas(engine: engine, language: language, insets: geo.safeAreaInsets)
+                    .ignoresSafeArea()
+            }
 
             #if !os(tvOS)
             if engine.state == .playing || engine.state == .paused {

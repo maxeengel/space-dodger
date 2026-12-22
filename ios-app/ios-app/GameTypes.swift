@@ -94,6 +94,7 @@ struct MoveInput: Equatable {
 }
 
 enum GameConfig {
+    // Reference field; the engine reshapes it to the screen with the same area.
     static let worldWidth: CGFloat = 800
     static let worldHeight: CGFloat = 500
     static let baseLives = 3

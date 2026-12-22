@@ -9,6 +9,10 @@ final class GameEngine {
     private(set) var highScore: Int
     private(set) var roundMaxLives = GameConfig.baseLives
 
+    /// Play field in world units. Follows the screen's shape so the game fills it.
+    private(set) var worldWidth = GameConfig.worldWidth
+    private(set) var worldHeight = GameConfig.worldHeight
+
     private(set) var player = Player(
         x: GameConfig.worldWidth / 2,
         y: GameConfig.worldHeight / 2,
@@ -56,6 +60,30 @@ final class GameEngine {
         resetEntities()
     }
 
+    /// Reshape the field to the view, keeping its area (and so object sizes and
+    /// density) constant. Existing objects keep their relative position on rotation.
+    func fitWorld(to size: CGSize) {
+        guard size.width > 0, size.height > 0 else { return }
+        let area = GameConfig.worldWidth * GameConfig.worldHeight
+        let w = (area * size.width / size.height).squareRoot()
+        let h = area / w
+        guard abs(w - worldWidth) > 0.5 else { return }
+        let kx = w / worldWidth, ky = h / worldHeight
+        worldWidth = w
+        worldHeight = h
+        player.x *= kx; player.y *= ky
+        for i in orbs.indices { orbs[i].x *= kx; orbs[i].y *= ky }
+        for i in asteroids.indices { asteroids[i].x *= kx; asteroids[i].y *= ky }
+        for i in powerUps.indices { powerUps[i].x *= kx; powerUps[i].y *= ky }
+        for i in ufos.indices { ufos[i].x *= kx; ufos[i].y *= ky }
+        for i in lasers.indices { lasers[i].x *= kx; lasers[i].y *= ky }
+        for i in bullets.indices { bullets[i].x *= kx; bullets[i].y *= ky }
+        for i in stars.indices { stars[i].x *= kx; stars[i].y *= ky }
+    }
+
+    /// Asteroids: narrow fields spawn less often, wide ones more, so density stays the same.
+    private var spawnScale: CGFloat { GameConfig.worldWidth / worldWidth }
+
     func startGame() {
         state = .playing
         score = 0
@@ -95,7 +123,7 @@ final class GameEngine {
         spawnAstTimer -= 1
         if spawnAstTimer <= 0 {
             spawnAsteroid()
-            spawnAstTimer = Int(getAstSpawnInterval())
+            spawnAstTimer = Int(getAstSpawnInterval() * spawnScale)
         }
 
         if isPowerUpPhase {
@@ -113,20 +141,20 @@ final class GameEngine {
             orbs[i].y += orbs[i].vy * orbMult
             orbs[i].pulse += 0.1
         }
-        orbs.removeAll { $0.y >= GameConfig.worldHeight + 30 }
+        orbs.removeAll { $0.y >= worldHeight + 30 }
 
         for i in powerUps.indices {
             powerUps[i].y += powerUps[i].vy * (isAsteroidFastPhase ? 1.15 : 1)
             powerUps[i].pulse += 0.12
         }
-        powerUps.removeAll { $0.y >= GameConfig.worldHeight + 40 }
+        powerUps.removeAll { $0.y >= worldHeight + 40 }
 
         let astSpeed = asteroidSpeedMultiplier
         for i in asteroids.indices {
             asteroids[i].y += asteroids[i].vy * astSpeed
             asteroids[i].rot += asteroids[i].vr
         }
-        asteroids.removeAll { $0.y >= GameConfig.worldHeight + 50 }
+        asteroids.removeAll { $0.y >= worldHeight + 50 }
 
         updateUfosAndLasers()
         updateBullets()
@@ -211,13 +239,13 @@ final class GameEngine {
             player.vx *= 0.85
             player.vy *= 0.85
         }
-        player.x = min(max(player.r, player.x + player.vx), GameConfig.worldWidth - player.r)
-        player.y = min(max(player.r, player.y + player.vy), GameConfig.worldHeight - player.r)
+        player.x = min(max(player.r, player.x + player.vx), worldWidth - player.r)
+        player.y = min(max(player.r, player.y + player.vy), worldHeight - player.r)
     }
 
     private func resetEntities() {
-        player.x = GameConfig.worldWidth / 2
-        player.y = GameConfig.worldHeight / 2
+        player.x = worldWidth / 2
+        player.y = worldHeight / 2
         player.vx = 0
         player.vy = 0
         orbs = []
@@ -242,8 +270,8 @@ final class GameEngine {
     private func initStars() {
         stars = (0..<80).map { _ in
             Star(
-                x: CGFloat.random(in: 0..<GameConfig.worldWidth),
-                y: CGFloat.random(in: 0..<GameConfig.worldHeight),
+                x: CGFloat.random(in: 0..<worldWidth),
+                y: CGFloat.random(in: 0..<worldHeight),
                 size: CGFloat.random(in: 0.5...2.5),
                 speed: CGFloat.random(in: 0.2...0.8)
             )
@@ -253,16 +281,16 @@ final class GameEngine {
     func advanceStars() {
         for i in stars.indices {
             stars[i].y += stars[i].speed
-            if stars[i].y > GameConfig.worldHeight {
+            if stars[i].y > worldHeight {
                 stars[i].y = 0
-                stars[i].x = CGFloat.random(in: 0..<GameConfig.worldWidth)
+                stars[i].x = CGFloat.random(in: 0..<worldWidth)
             }
         }
     }
 
     private func spawnOrb() {
         orbs.append(Orb(
-            x: CGFloat.random(in: 30...(GameConfig.worldWidth - 30)),
+            x: CGFloat.random(in: 30...(worldWidth - 30)),
             y: -20,
             r: 14,
             vy: 2 + CGFloat.random(in: 0...1.5),
@@ -274,7 +302,7 @@ final class GameEngine {
         let speed = asteroidSpeedMultiplier
         let r = 16 + CGFloat.random(in: 0...22)
         asteroids.append(Asteroid(
-            x: CGFloat.random(in: r...(GameConfig.worldWidth - r)),
+            x: CGFloat.random(in: r...(worldWidth - r)),
             y: -r,
             r: r,
             vy: (1.8 + CGFloat.random(in: 0...2.5)) * speed,
@@ -287,7 +315,7 @@ final class GameEngine {
     private func spawnPowerUp() {
         let type = PowerUpType.allCases.randomElement()!
         powerUps.append(PowerUp(
-            x: CGFloat.random(in: 40...(GameConfig.worldWidth - 40)),
+            x: CGFloat.random(in: 40...(worldWidth - 40)),
             y: -24,
             r: 16,
             vy: 1.7 + CGFloat.random(in: 0...1.1),
@@ -313,7 +341,7 @@ final class GameEngine {
         let type = forceType ?? (hard && Bool.random() ? .blue : .orange)
         let speedBase: CGFloat = hard ? 1.35 : 1.1
         ufos.append(Ufo(
-            x: CGFloat.random(in: margin...(GameConfig.worldWidth - margin)),
+            x: CGFloat.random(in: margin...(worldWidth - margin)),
             y: type == .blue ? -48 - CGFloat.random(in: 0...24) : -36 - CGFloat.random(in: 0...28),
             vx: (Bool.random() ? -1 : 1) * (speedBase + CGFloat.random(in: 0...0.9)),
             vy: 0.75 + CGFloat.random(in: 0...0.55),
@@ -369,9 +397,8 @@ final class GameEngine {
             let edge: CGFloat = ufos[i].type == .blue ? 62 : 48
             ufos[i].x += ufos[i].vx
             ufos[i].y += ufos[i].vy * fallMult
-            if ufos[i].x < edge || ufos[i].x > GameConfig.worldWidth - edge {
-                ufos[i].vx *= -1
-            }
+            if ufos[i].x < edge { ufos[i].vx = abs(ufos[i].vx) }
+            if ufos[i].x > worldWidth - edge { ufos[i].vx = -abs(ufos[i].vx) }
             if ufos[i].shootFlash > 0 { ufos[i].shootFlash -= 1 }
             ufos[i].shootCd -= 1
             if ufos[i].shootCd > 0 { continue }
@@ -381,15 +408,15 @@ final class GameEngine {
             ufos[i].shootCd = cdBase + Int.random(in: 0...(isAlienHardPhase ? 40 : 55))
             ufos[i].shootFlash = 10
         }
-        ufos.removeAll { $0.y >= GameConfig.worldHeight + 60 }
+        ufos.removeAll { $0.y >= worldHeight + 60 }
 
         for i in lasers.indices {
             lasers[i].x += lasers[i].vx
             lasers[i].y += lasers[i].vy
         }
         lasers.removeAll {
-            $0.x < -30 || $0.x > GameConfig.worldWidth + 30 ||
-            $0.y < -30 || $0.y > GameConfig.worldHeight + 30
+            $0.x < -30 || $0.x > worldWidth + 30 ||
+            $0.y < -30 || $0.y > worldHeight + 30
         }
     }
 
@@ -399,21 +426,21 @@ final class GameEngine {
             bullets[i].y += bullets[i].vy
         }
         bullets.removeAll { b in
-            for i in asteroids.indices where asteroids[i].y < GameConfig.worldHeight + 50 {
+            for i in asteroids.indices where asteroids[i].y < worldHeight + 50 {
                 if circleHit(b.x, b.y, b.r, asteroids[i].x, asteroids[i].y, asteroids[i].r) {
-                    asteroids[i].y = GameConfig.worldHeight + 999
+                    asteroids[i].y = worldHeight + 999
                     return true
                 }
             }
-            return b.x < -40 || b.x > GameConfig.worldWidth + 40 ||
-                b.y < -40 || b.y > GameConfig.worldHeight + 40
+            return b.x < -40 || b.x > worldWidth + 40 ||
+                b.y < -40 || b.y > worldHeight + 40
         }
-        asteroids.removeAll { $0.y >= GameConfig.worldHeight + 900 }
+        asteroids.removeAll { $0.y >= worldHeight + 900 }
     }
 
     private func applyMagnetPull(x: CGFloat, y: CGFloat) {
         for i in orbs.indices {
-            if orbs[i].y > GameConfig.worldHeight + 50 { continue }
+            if orbs[i].y > worldHeight + 50 { continue }
             let d = hypot(orbs[i].x - x, orbs[i].y - y)
             if d < GameConfig.magnetRadius && d > 4 {
                 let pull: CGFloat = 3.4
@@ -425,29 +452,29 @@ final class GameEngine {
 
     private func runCollisions() {
         for i in powerUps.indices {
-            if powerUps[i].y < GameConfig.worldHeight + 900,
+            if powerUps[i].y < worldHeight + 900,
                circleHit(player.x, player.y, player.r + 4, powerUps[i].x, powerUps[i].y, powerUps[i].r) {
                 grantPowerUp(powerUps[i].type)
-                powerUps[i].y = GameConfig.worldHeight + 999
+                powerUps[i].y = worldHeight + 999
             }
         }
-        powerUps.removeAll { $0.y >= GameConfig.worldHeight + 900 }
+        powerUps.removeAll { $0.y >= worldHeight + 900 }
 
         for i in orbs.indices {
-            if orbs[i].y < GameConfig.worldHeight + 900,
+            if orbs[i].y < worldHeight + 900,
                circleHit(player.x, player.y, player.r, orbs[i].x, orbs[i].y, orbs[i].r) {
                 score += shop?.orbPoints ?? 10
-                orbs[i].y = GameConfig.worldHeight + 999
+                orbs[i].y = worldHeight + 999
             }
         }
-        orbs.removeAll { $0.y >= GameConfig.worldHeight + 900 }
+        orbs.removeAll { $0.y >= worldHeight + 900 }
 
         guard invuln <= 0 else { return }
         let hitR = player.r * 0.85
         for i in asteroids.indices {
-            if asteroids[i].y < GameConfig.worldHeight + 900,
+            if asteroids[i].y < worldHeight + 900,
                circleHit(player.x, player.y, hitR, asteroids[i].x, asteroids[i].y, asteroids[i].r) {
-                asteroids[i].y = GameConfig.worldHeight + 999
+                asteroids[i].y = worldHeight + 999
                 if shieldTimer > 0 {
                     invuln = 40
                 } else {
@@ -457,7 +484,7 @@ final class GameEngine {
                 break
             }
         }
-        asteroids.removeAll { $0.y >= GameConfig.worldHeight + 900 }
+        asteroids.removeAll { $0.y >= worldHeight + 900 }
     }
 
     private func laserHitPlayer() {

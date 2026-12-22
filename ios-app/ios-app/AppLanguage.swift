@@ -34,8 +34,21 @@ final class AppLanguage {
     }
 
     init() {
-        let raw = UserDefaults.standard.string(forKey: Self.key) ?? "no"
-        lang = AppLang(rawValue: raw) ?? .no
+        let saved = UserDefaults.standard.string(forKey: Self.key).flatMap(AppLang.init(rawValue:))
+        lang = saved ?? Self.deviceDefault
+    }
+
+    /// First launch: follow the device language, falling back to English.
+    private static var deviceDefault: AppLang {
+        for id in Locale.preferredLanguages {
+            switch Locale(identifier: id).language.languageCode?.identifier {
+            case "no", "nb", "nn": return .no
+            case "el": return .el
+            case "en": return .en
+            default: continue
+            }
+        }
+        return .en
     }
 
     func cycle() {
@@ -48,6 +61,10 @@ final class AppLanguage {
 
     private static let table: [AppLang: [String: String]] = [
         .no: [
+            "phaseElite": "5 romvesener",
+            "phaseHard": "Blå UFO",
+            "phaseAliens": "Romvesener!",
+            "phaseFast": "Raskere!",
             "settings": "Innstillinger",
             "close": "Lukk",
             "guideTitle": "Knappguide",
@@ -144,6 +161,10 @@ final class AppLanguage {
             "bonusLifeDesc": "Neste runde: 4 liv",
         ],
         .en: [
+            "phaseElite": "5 aliens",
+            "phaseHard": "Blue UFO",
+            "phaseAliens": "Aliens!",
+            "phaseFast": "Faster!",
             "settings": "Settings",
             "close": "Close",
             "guideTitle": "Controls guide",
@@ -240,6 +261,10 @@ final class AppLanguage {
             "bonusLifeDesc": "Next round: 4 lives",
         ],
         .el: [
+            "phaseElite": "5 εξωγήινοι",
+            "phaseHard": "Μπλε UFO",
+            "phaseAliens": "Εξωγήινοι!",
+            "phaseFast": "Πιο γρήγορα!",
             "settings": "Ρυθμίσεις",
             "close": "Κλείσιμο",
             "guideTitle": "Οδηγός κουμπιών",

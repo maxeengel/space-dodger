@@ -1,0 +1,182 @@
+OPPGAVE FOR CLAUDE I CHROME: fyll ut App Store Connect for "Astro Dodger Maxe"
+==============================================================================
+
+Start her:  https://appstoreconnect.apple.com/apps/6820643965
+Bundle-ID:  com.mortenpunnerud.iosapp     Plattform: iOS (iPhone + iPad)     Versjon: 1.0
+
+REGLER
+- Jeg er allerede logget inn. Be meg ta over ved innlogging, tofaktor eller avtaler som må godtas.
+- Trykk ALDRI "Add for Review", "Submit for Review" eller "Release". Stopp før det og oppsummer.
+- Ikke slett noe. Står det allerede en annen tekst i et felt, vis meg den og spør før du overskriver.
+- Punkter merket [SPØR] skal jeg svare på. Ikke gjett.
+- Lagre på hver side ("Save"). Menynavn kan avvike litt fra teksten her.
+- Er et felt allerede riktig utfylt (f.eks. via API), la det stå og gå videre.
+
+------------------------------------------------------------------------------
+1. APP INFORMATION
+------------------------------------------------------------------------------
+Språk: English (U.K.) og Norwegian. Legg til det som mangler.
+
+  English (U.K.)   Name:      Astro Dodger Maxe
+                   Subtitle:  Collect suns, dodge asteroids
+  Norwegian        Name:      Astro Dodger Maxe
+                   Subtitle:  Samle soler, unngå asteroider
+
+Primary category:    Games  (underkategorier: Arcade / Action, eller nærmeste som finnes)
+Secondary category:  la stå tom
+Content rights:      Ja, appen inneholder tredjepartsinnhold (musikk), og rettighetene er i orden:
+                     Space Adventure og Space City (MintoDog, CC0),
+                     The Simplest Synthwave (Spring, CC BY 4.0, kreditert).
+
+------------------------------------------------------------------------------
+2. AGE RATING
+------------------------------------------------------------------------------
+Forslag til svar. Vis meg resultatet før du lagrer.
+  Cartoon or Fantasy Violence:  Infrequent/Mild  (romvesener skyter laser, raketten skyter asteroider)
+  Guns or Other Weapons:        [SPØR] forslag: Infrequent (power-up med pistol-emoji)
+  Alt annet innhold:            None / No
+  Gambling, loot boxes, simulert gambling, konkurranser:  No
+  Nettilgang, brukerinnhold, chat, sosiale medier, reklame:  No
+  Foreldrekontroll / alderskontroll:  No
+  Made for Kids / Kids Category:  No
+
+------------------------------------------------------------------------------
+3. APP PRIVACY
+------------------------------------------------------------------------------
+Privacy Policy URL (begge språk):  https://meengel.no/privacy.html
+Data collection:  "No, we do not collect data from this app"
+Publiser svarene først når jeg har sagt ja.
+
+------------------------------------------------------------------------------
+4. PRICING AND AVAILABILITY
+------------------------------------------------------------------------------
+[SPØR] Pris. Forslag: gratis (0).
+[SPØR] Land. Forslag: alle land og regioner.
+[SPØR] EU Digital Services Act / trader status, hvis siden ber om det. Dette er en juridisk
+       erklæring. Svar aldri på den for meg.
+
+------------------------------------------------------------------------------
+5. VERSJON 1.0: ENGLISH (U.K.)
+------------------------------------------------------------------------------
+Promotional Text:
+How long can you survive among asteroids and aliens? Collect suns, grab power-ups and beat your own high score. No ads and no real-money purchases.
+
+Description:
+<<<
+Steer your rocket, collect yellow suns and stay clear of the asteroids. Astro Dodger Maxe is a quick, simple arcade game that gets harder the more you score.
+
+HOW TO PLAY
+• Every sun is worth 10 points
+• You have 3 lives – avoid asteroids and laser fire
+• From 300 points everything speeds up
+• From 600 points power-ups appear
+• From 900 points aliens arrive in UFOs
+
+POWER-UPS
+• Shield – protects your rocket
+• Gun – blasts asteroids apart
+• Magnet – pulls suns towards you
+
+A SHOP WITHOUT REAL MONEY
+Your points become in-game money. Spend it on new rocket colours, an extra life, or an astronaut in the cockpit who doubles the points for every sun. Everything is earned by playing.
+
+MADE FOR EVERYONE
+• On-screen arrows, or connect a game controller
+• iPhone and iPad, portrait or landscape
+• English, Norwegian and Greek
+• Synthwave music you can turn off
+• Works offline
+• No ads, no account and no data collection
+
+Can you reach 1800 points, where up to five aliens hunt you at once?
+
+Music: "Space Adventure" and "Space City" by MintoDog (CC0), "The Simplest Synthwave" by Spring (CC BY 4.0), from OpenGameArt.org.
+>>>
+
+Keywords:
+space,rocket,arcade,ufo,alien,shield,magnet,high score,retro,offline,gamepad,controller,casual
+
+Support URL:    https://meengel.no/support.html
+Marketing URL:  https://meengel.no/
+
+------------------------------------------------------------------------------
+6. VERSJON 1.0: NORWEGIAN
+------------------------------------------------------------------------------
+Promotional Text:
+Hvor lenge overlever du blant asteroider og romvesener? Samle soler, grip power-ups og slå din egen rekord. Ingen reklame og ingen kjøp for ekte penger.
+
+Description:
+<<<
+Styr romraketten, samle gule soler og hold deg unna asteroidene. Astro Dodger Maxe er et raskt og enkelt arkadespill der det blir vanskeligere jo flere poeng du får.
+
+SLIK SPILLER DU
+• Hver sol gir 10 poeng
+• Du har 3 liv – unngå asteroider og laserskudd
+• Fra 300 poeng går alt raskere
+• Fra 600 poeng dukker det opp power-ups
+• Fra 900 poeng kommer romvesenene i UFO-er
+
+POWER-UPS
+• Skjold – beskytter raketten
+• Pistol – skyter i stykker asteroider
+• Magnet – trekker soler mot deg
+
+BUTIKK UTEN EKTE PENGER
+Poengene dine blir til penger i spillet. Bruk dem på nye rakettfarger, et ekstra liv eller en romfarer i cockpiten som gir dobbelt så mange poeng per sol. Alt tjenes opp ved å spille.
+
+LAGET FOR ALLE
+• Piler på skjermen, eller koble til en spillkontroll
+• iPhone og iPad, stående eller liggende
+• Norsk, engelsk og gresk
+• Synthwave-musikk som kan slås av
+• Fungerer uten nett
+• Ingen reklame, ingen konto og ingen datainnsamling
+
+Klarer du å komme til 1800 poeng, der opptil fem romvesener jakter på deg samtidig?
+
+Musikk: «Space Adventure» og «Space City» av MintoDog (CC0), «The Simplest Synthwave» av Spring (CC BY 4.0), fra OpenGameArt.org.
+>>>
+
+Keywords:
+romspill,rakett,arkade,verdensrommet,ufo,romvesen,skjold,rekord,retro,offline,spillkontroll
+
+Support URL:    https://meengel.no/support.html
+Marketing URL:  https://meengel.no/
+
+------------------------------------------------------------------------------
+7. SKJERMBILDER
+------------------------------------------------------------------------------
+Lastes helst opp via API (asc.py screenshots --apply). Sjekk bare at de er på plass:
+5 bilder for iPhone (stor skjerm) og 5 for iPad 13", på begge språk, i rekkefølgen 01-05.
+Mangler de, be meg dra dem inn fra denne mappen:
+  ~/Downloads/space-dodger/app-store/screenshots/{en-GB,no}/{iphone,ipad}/
+
+------------------------------------------------------------------------------
+8. BUILD, COPYRIGHT OG APP REVIEW
+------------------------------------------------------------------------------
+Build:      Velg den NYESTE, og den må være nyere enn build 4 (build 4 mangler språkrettelsene).
+            Finnes det ingen nyere, hopp over og si fra.
+Copyright:  2026 Morten Punnerud-Engelstad
+Sign-in required:  Nei (slå av)
+Contact information:  Morten / Punnerud-Engelstad / morten@punnerud.net
+                      Telefon: [SPØR]
+Release:    [SPØR] forslag: "Manually release this version"
+
+Notes:
+<<<
+Astro Dodger Maxe is a single-player arcade game. No login or special setup is needed.
+
+How to play: tap "Start game", then use the on-screen arrows at the bottom right to steer the rocket. A game controller is optional.
+
+The in-game shop (shown after Game Over) uses virtual money earned only from the player's own score. There are no in-app purchases and nothing can be bought with real money.
+
+The app follows the device language (English, Norwegian or Greek). It can also be changed under the gear icon > Language.
+
+The app works offline and collects no data.
+>>>
+
+------------------------------------------------------------------------------
+9. TIL SLUTT
+------------------------------------------------------------------------------
+Ikke send inn. Gi meg en liste over: utfylt, hoppet over, [SPØR] som gjenstår, og eventuelle
+feil eller varsler App Store Connect viser.

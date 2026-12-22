@@ -1,0 +1,120 @@
+{
+ "version": [
+  {
+   "type": "appStoreVersionLocalizations",
+   "id": "07ee61c7-95dd-4e71-9c5d-0735e50250bc",
+   "attributes": {
+    "description": "Astro Dodger Maxe is a fast arcade space game: pilot your rocket, collect glowing suns for points, and dodge deadly asteroids.\n\nHOW TO PLAY\n• Move with on-screen arrows or a game controller\n• Collect yellow suns for points\n• You have 3 lives — asteroid hits cost a life\n• Reach higher scores to unlock power-ups (shield, gun, magnet)\n• From 900 points, alien UFOs appear and shoot lasers\n• Later stages get faster, with tougher blue UFOs\n\nFEATURES\n• Smooth controls on iPhone and iPad\n• Apple TV support with Siri Remote or gamepad\n• In-game shop: spend score-earned coins on rocket colors and upgrades\n• Built-in controls guide and settings\n• Languages: English, Norwegian, Greek\n\nNo accounts required. Jump in and chase a new high score.",
+    "locale": "en-GB",
+    "keywords": "space,arcade,dodger,asteroid,rocket,ufo,casual,action,tv,controller",
+    "marketingUrl": "https://maxeengel.github.io/space-dodger/",
+    "promotionalText": "Dodge asteroids, collect suns, and outrun alien UFOs. Unlock rocket colors and power-ups in this fast arcade space game for iPhone, iPad, and Apple TV.",
+    "supportUrl": "https://maxeengel.github.io/space-dodger/",
+    "whatsNew": null
+   },
+   "relationships": {
+    "appScreenshotSets": {
+     "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/07ee61c7-95dd-4e71-9c5d-0735e50250bc/relationships/appScreenshotSets",
+      "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/07ee61c7-95dd-4e71-9c5d-0735e50250bc/appScreenshotSets"
+     }
+    },
+    "appPreviewSets": {
+     "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/07ee61c7-95dd-4e71-9c5d-0735e50250bc/relationships/appPreviewSets",
+      "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/07ee61c7-95dd-4e71-9c5d-0735e50250bc/appPreviewSets"
+     }
+    },
+    "searchKeywords": {
+     "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/07ee61c7-95dd-4e71-9c5d-0735e50250bc/relationships/searchKeywords",
+      "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/07ee61c7-95dd-4e71-9c5d-0735e50250bc/searchKeywords"
+     }
+    },
+    "placements": {
+     "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/07ee61c7-95dd-4e71-9c5d-0735e50250bc/relationships/placements",
+      "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/07ee61c7-95dd-4e71-9c5d-0735e50250bc/placements"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/07ee61c7-95dd-4e71-9c5d-0735e50250bc"
+   }
+  },
+  {
+   "type": "appStoreVersionLocalizations",
+   "id": "8ba00cd0-34bd-46ca-98f3-0f4de22e45b8",
+   "attributes": {
+    "description": "Astro Dodger Maxe er et raskt arkadespill i verdensrommet: styr raketten, samle gule soler for poeng, og unngå farlige asteroider.\n\nSLIK SPILLER DU\n• Styr med piler på skjermen eller spillkontroll\n• Samle gule soler for poeng\n• Du har 3 liv — asteroidetreff koster ett liv\n• Høyere poeng låser opp power-ups (skjold, pistol, magnet)\n• Fra 900 poeng dukker UFO-er opp og skyter laser\n• Senere faser går raskere, med tøffere blå UFO-er\n\nFUNKSJONER\n• Smidig styring på iPhone og iPad\n• Støtte for Apple TV med Siri Remote eller gamepad\n• Butikk i spillet: bruk poeng-penger på rakettfarger og oppgraderinger\n• Knappguide og innstillinger innebygd\n• Språk: norsk, engelsk, gresk\n\nIngen konto kreves. Sett i gang og jag en ny rekord.",
+    "locale": "no",
+    "keywords": "rom,arkade,asteroide,rakett,ufo,action,casual,tv,kontroller,dodge",
+    "marketingUrl": "https://maxeengel.github.io/space-dodger/",
+    "promotionalText": "Unngå asteroider, samle soler og unnslippende UFO-er. Lås opp rakettfarger og power-ups i et raskt arkadespill for iPhone, iPad og Apple TV.",
+    "supportUrl": "https://maxeengel.github.io/space-dodger/",
+    "whatsNew": null
+   },
+   "relationships": {
+    "appScreenshotSets": {
+     "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8ba00cd0-34bd-46ca-98f3-0f4de22e45b8/relationships/appScreenshotSets",
+      "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8ba00cd0-34bd-46ca-98f3-0f4de22e45b8/appScreenshotSets"
+     }
+    },
+    "appPreviewSets": {
+     "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8ba00cd0-34bd-46ca-98f3-0f4de22e45b8/relationships/appPreviewSets",
+      "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8ba00cd0-34bd-46ca-98f3-0f4de22e45b8/appPreviewSets"
+     }
+    },
+    "searchKeywords": {
+     "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8ba00cd0-34bd-46ca-98f3-0f4de22e45b8/relationships/searchKeywords",
+      "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8ba00cd0-34bd-46ca-98f3-0f4de22e45b8/searchKeywords"
+     }
+    },
+    "placements": {
+     "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8ba00cd0-34bd-46ca-98f3-0f4de22e45b8/relationships/placements",
+      "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8ba00cd0-34bd-46ca-98f3-0f4de22e45b8/placements"
+     }
+    }
+   },
+   "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8ba00cd0-34bd-46ca-98f3-0f4de22e45b8"
+   }
+  }
+ ],
+ "info": [
+  {
+   "type": "appInfoLocalizations",
+   "id": "96816221-1208-4acf-ab6d-437f9f59a003",
+   "attributes": {
+    "locale": "no",
+    "name": "Astro Dodger Maxe",
+    "subtitle": "Unngå asteroider, samle soler",
+    "privacyPolicyUrl": "https://maxeengel.github.io/space-dodger/privacy.html",
+    "privacyChoicesUrl": null,
+    "privacyPolicyText": null
+   },
+   "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appInfoLocalizations/96816221-1208-4acf-ab6d-437f9f59a003"
+   }
+  },
+  {
+   "type": "appInfoLocalizations",
+   "id": "fc40f834-0e3e-42da-b488-409f803f4a8e",
+   "attributes": {
+    "locale": "en-GB",
+    "name": "Astro Dodger Maxe",
+    "subtitle": "Dodge asteroids, grab suns",
+    "privacyPolicyUrl": "https://meengel.no/privacy.html",
+    "privacyChoicesUrl": null,
+    "privacyPolicyText": null
+   },
+   "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/appInfoLocalizations/fc40f834-0e3e-42da-b488-409f803f4a8e"
+   }
+  }
+ ]
+}
