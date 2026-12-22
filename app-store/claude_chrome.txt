@@ -4,6 +4,11 @@ OPPGAVE FOR CLAUDE I CHROME: fyll ut App Store Connect for "Astro Dodger Maxe"
 Start her:  https://appstoreconnect.apple.com/apps/6820643965
 Bundle-ID:  com.mortenpunnerud.iosapp     Plattform: iOS (iPhone + iPad)     Versjon: 1.0
 
+STATUS: Alt i del 1, 2 og 4-8 er fylt ut via API. Kontroller det bare. Det som må gjøres på nettsiden:
+  - Del 3: App Privacy (sjekk at "Data Not Collected" er publisert)
+  - Del 4: EU trader status, hvis siden ber om det
+  - Del 2: Guns or Other Weapons står på None. Spør meg om det skal endres.
+
 REGLER
 - Jeg er allerede logget inn. Be meg ta over ved innlogging, tofaktor eller avtaler som må godtas.
 - Trykk ALDRI "Add for Review", "Submit for Review" eller "Release". Stopp før det og oppsummer.
@@ -23,7 +28,7 @@ Språk: English (U.K.) og Norwegian. Legg til det som mangler.
                    Subtitle:  Samle soler, unngå asteroider
 
 Primary category:    Games  (underkategorier: Arcade / Action, eller nærmeste som finnes)
-Secondary category:  la stå tom
+Secondary category:  Entertainment (la stå)
 Content rights:      Ja, appen inneholder tredjepartsinnhold (musikk), og rettighetene er i orden:
                      Space Adventure og Space City (MintoDog, CC0),
                      The Simplest Synthwave (Spring, CC BY 4.0, kreditert).
@@ -50,8 +55,8 @@ Publiser svarene først når jeg har sagt ja.
 ------------------------------------------------------------------------------
 4. PRICING AND AVAILABILITY
 ------------------------------------------------------------------------------
-[SPØR] Pris. Forslag: gratis (0).
-[SPØR] Land. Forslag: alle land og regioner.
+Pris: gratis (satt).
+Land: alle 175 land og regioner (satt).
 [SPØR] EU Digital Services Act / trader status, hvis siden ber om det. Dette er en juridisk
        erklæring. Svar aldri på den for meg.
 
@@ -144,7 +149,7 @@ Support URL:    https://meengel.no/support.html
 Marketing URL:  https://meengel.no/
 
 ------------------------------------------------------------------------------
-7. SKJERMBILDER
+7. SKJERMBILDER, HEADER OG SEARCH RESULTS
 ------------------------------------------------------------------------------
 Lastes helst opp via API (asc.py screenshots --apply). Sjekk bare at de er på plass:
 5 bilder for iPhone (stor skjerm) og 5 for iPad 13", på begge språk, i rekkefølgen 01-05.
@@ -154,13 +159,12 @@ Mangler de, be meg dra dem inn fra denne mappen:
 ------------------------------------------------------------------------------
 8. BUILD, COPYRIGHT OG APP REVIEW
 ------------------------------------------------------------------------------
-Build:      Velg den NYESTE, og den må være nyere enn build 4 (build 4 mangler språkrettelsene).
-            Finnes det ingen nyere, hopp over og si fra.
+Build:      Build 5 eller nyere. Er en eldre valgt, bytt til build 5.
 Copyright:  2026 Morten Punnerud-Engelstad
 Sign-in required:  Nei (slå av)
 Contact information:  Morten / Punnerud-Engelstad / morten@punnerud.net
-                      Telefon: [SPØR]
-Release:    [SPØR] forslag: "Manually release this version"
+                      Telefon: er fylt ut, la stå
+Release:    "Automatically release this version" (satt)
 
 Notes:
 <<<
